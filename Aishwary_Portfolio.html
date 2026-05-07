@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aishwary Srivastava — Writing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0d0a;
+    --paper: #faf8f4;
+    --rose: #c2433a;
+    --gold: #b8902a;
+    --mist: #8a8279;
+    --cream: #f0ece3;
+    --dark: #1c1814;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ─────────────────────────────────── */
+  .cover {
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(194,67,58,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px 72px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 28px;
+  }
+
+  .cover-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+    color: #faf8f4;
+  }
+
+  .cover-name em {
+    font-style: italic;
+    color: rgba(250,248,244,0.55);
+  }
+
+  .cover-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--rose);
+    margin-bottom: 24px;
+  }
+
+  .cover-sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(250,248,244,0.65);
+    letter-spacing: 0.5px;
+    margin-bottom: 48px;
+    max-width: 480px;
+    line-height: 1.9;
+  }
+
+  .cover-contact {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .cover-contact a, .cover-contact span {
+    font-size: 11px;
+    color: rgba(250,248,244,0.45);
+    text-decoration: none;
+    letter-spacing: 1px;
+    font-weight: 400;
+  }
+
+  .cover-footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 20px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-footer-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(250,248,244,0.35);
+  }
+
+  .cover-scroll {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(250,248,244,0.25);
+  }
+
+  /* ── LAYOUT ─────────────────────────────────── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .section-rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, var(--rose), transparent);
+    margin-bottom: 40px;
+  }
+
+  /* ── ABOUT ─────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .about-body p {
+    font-size: 15px;
+    color: #2e2b27;
+    margin-bottom: 20px;
+    line-height: 1.85;
+  }
+
+  .about-body p:first-child::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 600;
+    float: left;
+    line-height: 0.75;
+    margin-right: 8px;
+    margin-top: 8px;
+    color: var(--rose);
+  }
+
+  .stat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: var(--cream);
+    padding: 20px 22px;
+    border-left: 3px solid var(--rose);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  /* ── SAMPLES ─────────────────────────────────── */
+  .sample-section {
+    border-top: 1px solid var(--cream);
+    padding-top: 72px;
+    margin-top: 72px;
+  }
+
+  .sample-meta {
+    display: inline-flex;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mist);
+    border: 1px solid #d9d4ca;
+    padding: 5px 10px;
+  }
+
+  .tag.rose {
+    background: var(--rose);
+    color: white;
+    border-color: var(--rose);
+  }
+
+  .article-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .article-deck {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--mist);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .article-rule {
+    width: 40px;
+    height: 2px;
+    background: var(--rose);
+    margin-bottom: 32px;
+  }
+
+  .article-body p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #2e2b27;
+    margin-bottom: 22px;
+    max-width: 680px;
+  }
+
+  .article-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 32px 0 12px;
+    color: var(--ink);
+  }
+
+  .article-body em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+  }
+
+  .article-body strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .end-mark {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ccc4b8;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cream);
+  }
+
+  /* ── PULL QUOTE ─────────────────────────────── */
+  .pull-quote {
+    border-left: 3px solid var(--rose);
+    padding: 20px 28px;
+    margin: 36px 0;
+    background: var(--cream);
+  }
+
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 !important;
+  }
+
+  /* ── SKILLS ─────────────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .skill-card {
+    background: var(--cream);
+    padding: 28px 28px;
+  }
+
+  .skill-card:nth-child(odd) {
+    background: var(--ink);
+    color: white;
+  }
+
+  .skill-card:nth-child(odd) .skill-name { color: white; }
+  .skill-card:nth-child(odd) .skill-desc { color: rgba(255,255,255,0.55); }
+
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .skill-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--mist);
+  }
+
+  /* ── CTA ─────────────────────────────────── */
+  .cta-block {
+    background: var(--dark);
+    color: white;
+    padding: 60px 72px;
+    text-align: center;
+    margin-top: 80px;
+  }
+
+  .cta-block h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .cta-block p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .cta-block a {
+    color: var(--rose);
+    text-decoration: none;
+  }
+
+  /* ── TOC ─────────────────────────────────── */
+  .toc {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 32px 0 0;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cream);
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+
+  .toc-item:hover { color: var(--rose); }
+
+  .toc-num {
+    font-size: 10px;
+    color: var(--rose);
+    font-weight: 500;
+    letter-spacing: 1px;
+    min-width: 24px;
+  }
+
+  .toc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    flex: 1;
+  }
+
+  .toc-type {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  /* print */
+  @media print {
+    .cover { min-height: 100vh; page-break-after: always; }
+    .sample-section { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Writing Portfolio · 2025</div>
+    <h1 class="cover-name">Aishwary<br><em>Srivastava</em></h1>
+    <div class="cover-rule"></div>
+    <p class="cover-sub">
+      Freelance Content Writer &amp; Published Author<br>
+      Technical Writing · Creative Storytelling · SEO Content · Personal Essays
+    </p>
+    <div class="cover-contact">
+      <span>srivastavaaishwary11@gmail.com</span>
+      <span>+91 9670118637</span>
+      <span>medium.com/@srivastavaaishwary11</span>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <span class="cover-footer-quote">"I write to understand — and to be understood."</span>
+    <span class="cover-scroll">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">01 — About Me</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="section-rule"></div>
+
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I'm a writer who found his way to words through engineering, curiosity, and an unshakeable need to make sense of complicated things. I hold a B.Tech. in Chemical Engineering from MMMUT, Gorakhpur, and spent time as an Associate Software Engineer at Accenture before committing fully to writing as both craft and career.</p>
+      <p>In 2025, I self-published my debut novel <em>Almost Always: The Kind of Bond That Almost Stayed</em> — a story about emotional depth, psychological longing, and the quiet grief of almost. Managing the book end-to-end — from manuscript to cover design to marketing — gave me a deep respect for every stage of the written word.</p>
+      <p>On Medium, I write under the pen name <strong>Quiet_Storm_Writes</strong>. My articles span personal essays, pop-culture reviews, science-meets-soul think-pieces, and reflective poetry. The thread connecting them: honesty, clarity, and a belief that good writing doesn't talk <em>at</em> people — it sits beside them.</p>
+    </div>
+    <div class="stat-stack">
+      <div class="stat-card">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Novel Published</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Medium Articles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years Writing</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Writing Verticals</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="section-label" style="margin-top:48px;">Contents</div>
+  <nav class="toc">
+    <a class="toc-item" href="#tech">
+      <span class="toc-num">02</span>
+      <span class="toc-title">How Large Language Models Actually Work</span>
+      <span class="toc-type">Technical</span>
+    </a>
+    <a class="toc-item" href="#seo">
+      <span class="toc-num">03</span>
+      <span class="toc-title">5 Automation Workflows Every Freelancer Should Set Up Today</span>
+      <span class="toc-type">SEO Blog</span>
+    </a>
+    <a class="toc-item" href="#essay">
+      <span class="toc-num">04</span>
+      <span class="toc-title">The Day I Stopped Explaining Myself</span>
+      <span class="toc-type">Personal Essay</span>
+    </a>
+    <a class="toc-item" href="#fiction">
+      <span class="toc-num">05</span>
+      <span class="toc-title">Almost Always — Novel Excerpt</span>
+      <span class="toc-type">Fiction</span>
+    </a>
+    <a class="toc-item" href="#skills">
+      <span class="toc-num">06</span>
+      <span class="toc-title">Skills &amp; Services</span>
+      <span class="toc-type">Overview</span>
+    </a>
+  </nav>
+</div>
+
+<!-- ══ SAMPLE 1: TECHNICAL ═══════════════════════════ -->
+<div class="page" id="tech">
+  <div class="sample-section" style="border:none;padding:0;margin:0;">
+    <div class="section-label">02 — Technical Writing Sample</div>
+    <div class="section-rule"></div>
+
+    <div class="sample-meta">
+      <span class="tag rose">Technical</span>
+      <span class="tag">~600 Words</span>
+      <span class="tag">AI / Software</span>
+      <span class="tag">General Audience</span>
+    </div>
+
+    <h2 class="article-title">How Large Language Models<br>Actually Work</h2>
+    <p class="article-deck">Everyone has an opinion about AI. Fewer people understand what it's actually doing when it writes a sentence or explains quantum physics to a twelve-year-old.</p>
+    <div class="article-rule"></div>
+
+    <div class="article-body">
+      <p>At its core, a Large Language Model (LLM) is a very sophisticated autocomplete. That sounds dismissive — it isn't. The sophistication is the point.</p>
+
+      <p>During training, an LLM reads a staggering volume of text — books, articles, code, conversations, research papers. For each sequence of words it encounters, it learns to ask one question: <em>given everything before this point, what word is most likely to come next?</em> It adjusts billions of internal numerical weights until its predictions become remarkably accurate. The result is a model that has effectively compressed patterns of human language into mathematics.</p>
+
+      <h3>Tokens, Not Words</h3>
+      <p>LLMs don't read in words — they read in <strong>tokens</strong>, which are chunks of characters. The word <em>unbelievable</em> might be split into <em>un</em>, <em>believ</em>, and <em>able</em>. This matters because the model processes meaning at the token level, not the human linguistic level. It's one reason why models sometimes stumble on unusual proper nouns or coined phrases: there's no learned token pattern to anchor the prediction.</p>
+
+      <h3>Attention: The Secret Ingredient</h3>
+      <p>What separates modern LLMs from older text models is the <strong>transformer architecture</strong>, and specifically a mechanism called <strong>self-attention</strong>. When processing any word, the model simultaneously evaluates its relationship to every other word in the context window. In the sentence <em>"The trophy didn't fit in the suitcase because it was too big,"</em> a human immediately knows <em>it</em> refers to the trophy. An attention mechanism lets the model make the same inference — by assigning higher weights to the relationship between <em>it</em> and <em>trophy</em>.</p>
+
+      <div class="pull-quote">
+        <p>"The model doesn't retrieve facts from a database. It generates the statistically most-likely continuation of your prompt."</p>
+      </div>
+
+      <h3>Why It Hallucinates</h3>
+      <p>When a real answer exists in its training data, the model surfaces it. When it doesn't — or when the training signal was weak — the model produces text that <em>sounds</em> correct but isn't. Understanding this isn't a reason to distrust AI; it's a reason to use it thoughtfully.</p>
+
+      <h3>The Takeaway</h3>
+      <p>LLMs are not thinking. They are pattern-matching at a scale and sophistication that produces outputs <em>indistinguishable</em> from thinking — for most everyday tasks. The practical implication: treat them as a powerful research assistant with an imperfect memory and no fact-checking instinct. Verify the important stuff. Let them handle the rest.</p>
+    </div>
+    <div class="end-mark">— End of Sample —</div>
+  </div>
+</div>
+
+<!-- ══ SAMPLE 2: SEO BLOG ═══════════════════════════ -->
+<div class="page" id="seo">
+  <div class="sample-section" style="border:none;padding:0;margin:0;">
+    <div class="section-label">03 — SEO Blog Sample</div>
+    <div class="section-rule"></div>
+
+    <div class="sample-meta">
+      <span class="tag rose">SEO Blog</span>
+      <span class="tag">~550 Words</span>
+      <span class="tag">Productivity / Tech</span>
+      <span class="tag">Keyword-Optimised</span>
+    </div>
+
+    <h2 class="article-title">5 Automation Workflows Every<br>Freelancer Should Set Up Today</h2>
+    <p class="article-deck">Time is a freelancer's only non-renewable resource. Automation isn't about replacing your creativity — it's about protecting it.</p>
+    <div class="article-rule"></div>
+
+    <div class="article-body">
+      <p>If you're still manually sending follow-up emails, copying data between spreadsheets, or chasing invoices one by one, you're spending hours each week on tasks a ten-minute setup could eliminate forever. Here are five automation workflows that pay dividends from day one.</p>
+
+      <h3>1. Client Onboarding on Autopilot</h3>
+      <p>Connect your contact form (Typeform, Google Forms) to a tool like <strong>Make</strong> or <strong>Zapier</strong>. When a new inquiry lands, the workflow auto-sends a welcome email, creates a client folder in Google Drive, and adds a row to your project tracker — before you've even opened your laptop.</p>
+
+      <h3>2. Invoice Reminders That Send Themselves</h3>
+      <p>Use <strong>FreshBooks</strong>, <strong>Wave</strong>, or even a Notion + Gmail automation to trigger polite payment reminders on day 1, day 7, and day 14 after an invoice is issued. Chasing payments is mentally exhausting; automating the nudge removes the friction without removing the relationship.</p>
+
+      <h3>3. Content Repurposing Pipeline</h3>
+      <p>Every long-form article you write contains at least three social posts, one newsletter section, and a LinkedIn carousel. Build a simple checklist automation in <strong>Notion AI</strong> or <strong>Trello</strong> that prompts you to extract these assets every time you mark a piece as 'published.' Repurposing isn't extra work — it's leverage.</p>
+
+      <h3>4. Time Tracking Without Thinking</h3>
+      <p><strong>Toggl Track</strong> integrates with most project tools. Set it to auto-start when you open a client's folder and auto-stop after 30 minutes of inactivity. You'll have accurate billing data without a single manual entry.</p>
+
+      <h3>5. Personalised Pitch Templates</h3>
+      <p>Use <strong>TextExpander</strong> or custom snippets in Gmail to store pitch templates with dynamic fields. Type a short code, and it expands into a personalised outreach email with the client's name, niche, and a tailored hook. A pitch that takes eight minutes to write manually takes forty-five seconds this way.</p>
+
+      <div class="pull-quote">
+        <p>"Freelancers who embrace automation consistently report reclaiming 5–10 hours per week. That's an extra client, an extra article, or — imagine this — an afternoon off."</p>
+      </div>
+
+      <p>You don't need to automate everything at once. Pick the task that annoys you most this week, build one workflow, and let it run for a month. The compounding effect is real.</p>
+    </div>
+    <div class="end-mark">— End of Sample —</div>
+  </div>
+</div>
+
+<!-- ══ SAMPLE 3: PERSONAL ESSAY ══════════════════════ -->
+<div class="page" id="essay">
+  <div class="sample-section" style="border:none;padding:0;margin:0;">
+    <div class="section-label">04 — Personal Essay Sample</div>
+    <div class="section-rule"></div>
+
+    <div class="sample-meta">
+      <span class="tag rose">Personal Essay</span>
+      <span class="tag">~450 Words</span>
+      <span class="tag">Medium / Self-Growth</span>
+    </div>
+
+    <h2 class="article-title">The Day I Stopped<br>Explaining Myself</h2>
+    <p class="article-deck">I spent most of my early twenties with an explanation ready for every choice I made. Engineering degree. Writing dreams. The tension between them.</p>
+    <div class="article-rule"></div>
+
+    <div class="article-body">
+      <p>There's a peculiar exhaustion that comes from living a life that needs footnotes. Every decision I made seemed to require a defence, a context, a gentle reassurance that I had thought it through. <em>Yes, I have an engineering degree. No, I don't want to work in engineering. Yes, I know that sounds strange.</em></p>
+
+      <p>The explanations were never for me. They were load-bearing walls I'd built around other people's confusion — and I kept reinforcing them, brick by brick, conversation by conversation, until the structure was bigger than the life it was meant to protect.</p>
+
+      <p>The shift didn't happen dramatically. It happened on an unremarkable Tuesday, when someone asked me — for what felt like the hundredth time — why I'd left a stable job to write full-time. I opened my mouth. The explanation queued up, familiar and rehearsed. And then I just... didn't say it.</p>
+
+      <div class="pull-quote">
+        <p>"Because it's what I want to do," I said instead.</p>
+      </div>
+
+      <p>The silence that followed was not uncomfortable. It was just silence. The other person nodded. We moved on. The world did not, as I'd half expected, require me to justify myself further.</p>
+
+      <p>I've been thinking about that moment ever since — about how much energy I'd spent managing other people's understanding of my life instead of simply living it. Explanation is generosity when someone genuinely needs context. But when it becomes a reflex, it's something else: a quiet form of seeking permission.</p>
+
+      <p>You don't need permission. Not for your career pivots, your unconventional timelines, your creative detours. The people who love you will follow without a map. The people who won't — well, no amount of explanation was ever going to take them where you're going.</p>
+    </div>
+    <div class="end-mark">— End of Sample —</div>
+  </div>
+</div>
+
+<!-- ══ SAMPLE 4: FICTION ════════════════════════════ -->
+<div class="page" id="fiction">
+  <div class="sample-section" style="border:none;padding:0;margin:0;">
+    <div class="section-label">05 — Creative Writing Sample</div>
+    <div class="section-rule"></div>
+
+    <div class="sample-meta">
+      <span class="tag rose">Literary Fiction</span>
+      <span class="tag">Novel Excerpt</span>
+      <span class="tag">Amazon &amp; Kindle · 2025</span>
+    </div>
+
+    <h2 class="article-title">Almost Always</h2>
+    <p class="article-deck">From <em>Almost Always: The Kind of Bond That Almost Stayed</em> — a novel about emotional depth, psychological longing, and the quiet grief of almost.</p>
+    <div class="article-rule"></div>
+
+    <div class="article-body">
+      <p>There's a specific kind of missing that has no name. Not grief — grief has ceremony, has the permission of loss. Not longing — longing implies distance, and this felt closer than that. It felt like reaching for something on a shelf you swear was always there, and finding only the faint rectangle of dust where it used to be.</p>
+
+      <p>Mira hadn't left. That was the thing. She was still in the city, still reachable, still posting photographs of her coffee and her window light and the particular afternoon shadows she had always made him notice. But something between them had quietly, politely, efficiently closed — the way a well-oiled door closes, making no sound, leaving you to wonder if it was ever truly open.</p>
+
+      <p>He kept the last voice message she'd sent. Six seconds. <em>Hey, just checking you're okay.</em> He had not been okay. He had also not replied. That was eight months ago, and the message sat in his phone like a pressed flower — beautiful, preserved, entirely dead.</p>
+
+      <div class="pull-quote">
+        <p>"You couldn't eulogize a thing that never fully arrived. You could only carry it — lightly, mostly, until a song or a smell or a Tuesday morning broke the spell."</p>
+      </div>
+
+      <p>The hardest part of almost was that it had no ending to mourn. You couldn't eulogize a thing that never fully arrived. You could only carry it — lightly, mostly, until a song or a smell or a Tuesday morning broke the spell and reminded you that some kinds of almost never really leave.</p>
+    </div>
+    <div class="end-mark">— End of Sample · Available on Amazon &amp; Kindle —</div>
+  </div>
+</div>
+
+<!-- ══ SKILLS ════════════════════════════════════════ -->
+<div class="page" id="skills">
+  <div class="sample-section" style="border:none;padding:0;margin:0;">
+    <div class="section-label">06 — Skills &amp; Services</div>
+    <h2 class="section-title">What I Bring</h2>
+    <div class="section-rule"></div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-name">Technical Writing</div>
+        <div class="skill-desc">Clear, accurate explainers for AI tools, software products, APIs, and backend workflows. I translate engineering into English — fluently.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">SEO Long-Form</div>
+        <div class="skill-desc">Research-backed articles optimised for search intent. Written for humans first; the algorithm follows naturally.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Creative &amp; Fiction</div>
+        <div class="skill-desc">Short stories, personal essays, narrative non-fiction. Published novelist with full editorial and marketing experience.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Editing &amp; Proofread</div>
+        <div class="skill-desc">Structural editing, line editing, and final proofread passes for blogs, manuscripts, and marketing copy.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Visual Documentation</div>
+        <div class="skill-desc">Flowcharts, infographics, and process diagrams using Canva — especially for technical tutorials and onboarding materials.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Personal Essays</div>
+        <div class="skill-desc">Introspective, culturally-aware writing for platforms like Medium, Substack, and branded content blogs.</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:40px;">Tools</div>
+    <p style="font-size:14px;color:var(--mist);line-height:2;margin-top:8px;">
+      Google Docs &nbsp;·&nbsp; MS Word &nbsp;·&nbsp; Grammarly &nbsp;·&nbsp; Canva &nbsp;·&nbsp; WordPress &nbsp;·&nbsp; Medium &nbsp;·&nbsp; Notion &nbsp;·&nbsp; Hemingway Editor &nbsp;·&nbsp; Trello &nbsp;·&nbsp; SEO Basics
+    </p>
+
+    <div class="section-label" style="margin-top:32px;">Languages</div>
+    <p style="font-size:14px;color:var(--mist);margin-top:8px;">English (Fluent) &nbsp;·&nbsp; Hindi (Fluent) &nbsp;·&nbsp; Spanish (Basic Conversational)</p>
+  </div>
+</div>
+
+<!-- ══ CTA ════════════════════════════════════════════ -->
+<div class="cta-block">
+  <h2>Let's work together.</h2>
+  <p>srivastavaaishwary11@gmail.com &nbsp;·&nbsp; +91 9670118637</p>
+  <p><a href="https://medium.com/@srivastavaaishwary11">medium.com/@srivastavaaishwary11</a></p>
+</div>
+
+</body>
+</html>
